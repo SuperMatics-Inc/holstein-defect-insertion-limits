@@ -1,4 +1,5 @@
 # Limits of defect-insertion bounds for slow-phonon pair order in the Holstein model
+Research record: [Limits of defect-insertion bounds for slow-phonon pair order in the Holstein model](https://supermatics.io/research/holstein-defect-insertion-limits).
 
 Davis Rens  
 SuperMatics Inc.  

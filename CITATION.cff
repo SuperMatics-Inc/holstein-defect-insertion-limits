@@ -10,6 +10,7 @@ authors:
     affiliation: SuperMatics Inc.
     orcid: "https://orcid.org/0000-0001-5839-5197"
 doi: "10.5281/zenodo.24385573"
+url: https://supermatics.io/research/holstein-defect-insertion-limits
 repository-code: "https://github.com/SuperMatics-Inc/holstein-defect-insertion-limits"
 preferred-citation:
   type: article
