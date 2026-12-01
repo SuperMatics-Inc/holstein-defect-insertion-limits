@@ -17,6 +17,12 @@
 - Both results tables now state the exact normalized restricted-insertion bound, including the operator-norm prefactor. All headline hypotheses and scope are retained. The argument map makes clear that the bound uses all of Theorem 1's hypotheses, not just the displayed support conditions.
 - The bibliography spells out both page ranges without changing their endpoints. The published DOI remains unchanged in `CITATION.cff`; pagination belongs to the tracked repository PDF, not to that DOI's citation.
 
+### Round 3
+
+- Defined the insertion-norm prefactor before the README plot. Both results tables distinguish the joint defect probability (no insertions and empty weight support) from the defect-restricted centered-envelope expectation (no insertions and general weight support).
+- Specified that the atomic obstruction concerns the conditional expectation of the positive uncentered supremum weight given the static defect event. The model now defines imaginary time and the site and spin operators before the electronic generator, and gives the time domain of the history supremum.
+- Kept the statements, exact formula, figure inputs, and published-DOI citation unchanged. No erratum is needed.
+
 ## Statement corrections
 
 None.
@@ -56,6 +62,10 @@ for path, prefix in (('paper/main.tex', rb'\\paragraph\{Disclosure\.\}'), ('READ
     old_line, new_line = prefix.findall(base), prefix.findall((repo/path).read_bytes())
     assert old_line and old_line == new_line, path
     print(f'{path} disclosure: byte-identical')
+for label in (rb'\label{thm:uniform}', rb'\label{prop:envelope}'):
+    current = current.replace(label, b'')
+assert Counter(pattern.findall(origin)) == Counter(pattern.findall(current))
+print('Titles and bodies: byte-identical after removing only two added labels')
 PY
 ```
 
@@ -67,14 +77,15 @@ Kinds: proposition, remark, theorem
 Normalized theorem-like diff: EMPTY
 paper/main.tex disclosure: byte-identical
 README.md disclosure: byte-identical
+Titles and bodies: byte-identical after removing only two added labels
 ```
 
-The check includes optional titles and compares the theorem, proposition, and remark after normalizing whitespace and removing label and reference commands. No other theorem-like or proof environments were present.
+The check includes optional titles and compares the theorem, proposition, and remark. No other theorem-like or proof environments were present.
 
 ## Build
 
 - Pinned `SOURCE_DATE_EPOCH=1795861613` in the local build instructions and CI, using the `origin/main` commit timestamp.
 - Baseline: 6 pages, built from `origin/main` source with Tectonic in a temporary directory.
 - Build: Tectonic 0.17.0 with the pinned timestamp and `-X compile paper/main.tex --keep-logs --outdir _readable`. See [BUILD.md](BUILD.md) for the clean-archive check.
-- PDF: tracked at `paper/main.pdf`, 9 pages, 166,912 bytes; SHA-256 `088b3339be801c6f0d18d40619332460bea06120d72d521ef5d8927227055216`. This is the clean source archive build. The CI page check remains at 9; `CITATION.cff` no longer assigns the repository PDF's pagination to the published DOI. `ADMITTED.sha256` still pins the distinct published PDF.
+- PDF: tracked at `paper/main.pdf`, 9 pages, 168,388 bytes; SHA-256 `960451f4e7008a12db8c1d76352a15e3068e1c4790f692f73b4db592932cd1be`. This is the clean source archive build. The CI page check remains at 9. `CITATION.cff` continues to cite the published DOI without attributing the repository PDF's pagination to it. `ADMITTED.sha256` still pins the distinct published PDF.
 - All pages were rendered at 2x for layout review. The final log contains no undefined references or citations, overfull boxes, or underfull boxes.

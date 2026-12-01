@@ -59,7 +59,7 @@ For the atomic test, $E_{\{x\}}$ is the static-defect event at site $x$, $W_{\{x
 Result & Conditions in short words & Status and location \\
 \midrule
 Normalized restricted insertion:\newline $|A_{B,B'}(O)|$\newline $\le K_O e^{-\lambda|B|/48}$ &
-Two-spin Holstein model on any finite periodic square lattice of side length at least two, with no self-loops and weighted degree at most four; nearest-neighbor hopping $-t$; no oscillator-Hilbert-space truncation. $U,\Omega>0$, $0<g\le U/4$, $0\le t\le g/64$, $\lambda=\beta U\ge64$, $a=\beta\Omega>0$, and $a^2\le1/252$. Any real $\mu$, finite volume, deterministic finite $B,B'\subset\Lambda$ with $B\ne\varnothing$ and $|B\cup B'|\le7|B|$; no nesting assumption. Uniform over fixed ordered thermal times and bounded electronic insertions $O_j$, with $K_O=\prod_j\|O_j\|_{\mathrm{op}}$ (one when there are none). &
+Two-spin Holstein model on any finite periodic square lattice of side length at least two, with no self-loops and weighted degree at most four; nearest-neighbor hopping $-t$; no oscillator-Hilbert-space truncation. $U,\Omega>0$, $0<g\le U/4$, $0\le t\le g/64$, $\lambda=\beta U\ge64$, $a=\beta\Omega>0$, and $a^2\le1/252$. Any real $\mu$, finite volume, deterministic finite $B,B'\subset\Lambda$ with $B\ne\varnothing$ and $|B\cup B'|\le7|B|$; no nesting assumption. Uniform over fixed ordered thermal times and bounded electronic insertions $O_j$, with $K_O=\prod_j\|O_j\|_{\mathrm{op}}$ (one when there are none). With no insertions and empty $B'$, this bounds the joint defect probability in the full annealed state. With no insertions and general $B'$, it bounds the defect-restricted centered-envelope expectation in that state. &
 proved; Theorem~\ref{thm:uniform} \\
 Admissible temperature interval &
 Under the theorem's parameter range, $6\sqrt7\,\Omega\le k_BT\le U/64$; this interval is nonempty exactly when $\Omega\le U/(384\sqrt7)$. It is not a $T_{\mathrm{pair}}$ bound. &
@@ -81,7 +81,7 @@ open; Section~\ref{sec:temperature} \\
 
 \section{Model, path variables, and the insertion observable}
 
-Let $U>0$ and $\Omega>0$ be the coupling and phonon-frequency parameters. Let $\Lambda$ be a finite periodic square lattice of side length at least two, with no self-loops and weighted degree at most four. There are two electron spin species, nearest-neighbor hopping $-t$, onsite field $b_x(u)$, and chemical potential $\mu$. The total local number operator is $n_x:=\sum_{\sigma\in\{\uparrow,\downarrow\}}c^\dagger_{x\sigma}c_{x\sigma}$. The electronic generator at fixed oscillator paths is
+Let $U>0$ and $\Omega>0$ be the coupling and phonon-frequency parameters. Let $\Lambda$ be a finite periodic square lattice of side length at least two, with no self-loops and weighted degree at most four. Write $u\in[0,\beta]$ for imaginary time, where $\beta=1/(k_BT)$, and $b_x(u)$ for the onsite field. The operators $c^\dagger_{x\sigma}$ and $c_{x\sigma}$ create and annihilate an electron at site $x$ with spin $\sigma\in\{\uparrow,\downarrow\}$, respectively. The total local number operator is $n_x:=\sum_{\sigma\in\{\uparrow,\downarrow\}}c^\dagger_{x\sigma}c_{x\sigma}$. With nearest-neighbor hopping $-t$ and chemical potential $\mu$, the electronic generator at fixed oscillator paths is
 \[
  H_e(u)=-t\sum_{\langle xy\rangle,\sigma}
  (c^\dagger_{x\sigma}c_{y\sigma}+c^\dagger_{y\sigma}c_{x\sigma})
@@ -97,7 +97,7 @@ Set $\tau=k_BT$, $\beta=1/\tau$, $\lambda=\beta U$, $a=\beta\Omega$, and $q=g/U$
 \[
  E_B=\{|b_{0,x}-\mu|<g\text{ for all }x\in B\}.
 \]
-Let $B'$ be another deterministic set and put $S=B\cup B'$. With expectation over one free dynamic history, define
+Let $B'$ be another deterministic set and put $S=B\cup B'$. The history norm $\|v_x\|_\infty=\sup_{0\le u\le\beta}|v_x(u)|$ takes the supremum over imaginary time. With expectation over one free dynamic history, define
 \[
  m_v=\E_{\free}\|v_x\|_\infty,\qquad
  W^c_{B'}=\exp\!\left(\beta\sum_{x\in B'}(\|v_x\|_\infty-m_v)\right).
