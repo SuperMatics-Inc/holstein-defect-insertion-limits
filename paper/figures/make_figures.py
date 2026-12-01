@@ -69,8 +69,8 @@ def save_argument_map():
 
     ax.text(8.23, 3.38, "Proved control", ha="center", va="center", weight="bold", color=INK)
     ax.text(8.23, 2.52, r"$|A_{B,B'}(O)| \leq K_O e^{-\lambda |B|/48}$", ha="center", va="center", fontsize=14, color=BLUE)
-    ax.text(8.23, 1.82, r"when $B \neq \varnothing$ and", ha="center", color=MUTED)
-    ax.text(8.23, 1.52, r"$|B \cup B'| \leq 7|B|$", ha="center", color=MUTED)
+    ax.text(8.23, 1.82, "under Theorem 1's hypotheses", ha="center", color=MUTED, fontsize=9)
+    ax.text(8.23, 1.48, r"$B \neq \varnothing,\quad |B \cup B'| \leq 7|B|$", ha="center", color=MUTED, fontsize=9)
     ax.text(8.23, 0.98, "not a connected coefficient", ha="center", color=MUTED, fontsize=9)
 
     ax.annotate("", xy=(3.48, 2.2), xytext=(3.22, 2.2), arrowprops={"arrowstyle": "-|>", "lw": 1.5, "color": MUTED})

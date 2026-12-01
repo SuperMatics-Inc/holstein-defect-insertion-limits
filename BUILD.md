@@ -1,8 +1,8 @@
 # Manuscript build
 
-Use Tectonic 0.17.0 with `SOURCE_DATE_EPOCH=1795861613`. The manuscript builds to 9 pages and 166,071 bytes.
+Use Tectonic 0.17.0 with `SOURCE_DATE_EPOCH=1795861613`. The tracked manuscript, [`paper/main.pdf`](paper/main.pdf), is 9 pages and 166,912 bytes. Its SHA-256 is `088b3339be801c6f0d18d40619332460bea06120d72d521ef5d8927227055216`.
 
-From the repository root, build the working copy and check it against a build of the files in `HEAD`:
+From the repository root, verify the tracked PDF and compare it with builds from the working copy and a clean archive of `HEAD`:
 
 ```sh
 set -euo pipefail
@@ -15,8 +15,10 @@ trap 'rm -rf -- "$archive"' EXIT
 git -C . archive HEAD | tar -x -C "$archive"
 mkdir "$archive/build"
 tectonic -X compile "$archive/paper/main.tex" --keep-logs --outdir "$archive/build"
-cmp _readable/main.pdf "$archive/build/main.pdf"
-printf '%s\n' '652358a402e145e403b86f94b13f78e0637505112c78dbaca143e0d6c10cb916  _readable/main.pdf' | sha256sum -c -
+cmp paper/main.pdf _readable/main.pdf
+cmp "$archive/paper/main.pdf" "$archive/build/main.pdf"
+cmp paper/main.pdf "$archive/paper/main.pdf"
+sha256sum -c MANIFEST.sha256
 ```
 
-The hash records the Tectonic 0.17.0 build on Windows. The PDF is a local build output and is not tracked.
+The pinned PDF was built with Tectonic 0.17.0 on Windows. `ADMITTED.sha256` records the distinct original PDF associated with the published paper DOI.

@@ -11,6 +11,12 @@
 - The argument map wraps the insertion text inside its box and labels all three site colors, including the overlap. The quantitative plot reserves separate space for the title, subtitle, and axes; plotted values and parameters are unchanged.
 - Restored single hyphens in the Hubbard-Holstein and Kotecký-Preiss names. The README states the current build facts without revision commentary, uses a table delimiter that does not contain `---`, and spells out that polymer incompatibility means graph distance at most one.
 
+### Round 2
+
+- Removed undefined notation from the abstract and early Overview. The Overview now states only what this insertion estimate lacks for the proposed route to a full-state correlation bound. The README introduces plot and table notation in context.
+- Both results tables now state the exact normalized restricted-insertion bound, including the operator-norm prefactor. All headline hypotheses and scope are retained. The argument map makes clear that the bound uses all of Theorem 1's hypotheses, not just the displayed support conditions.
+- The bibliography spells out both page ranges without changing their endpoints. The published DOI remains unchanged in `CITATION.cff`; pagination belongs to the tracked repository PDF, not to that DOI's citation.
+
 ## Statement corrections
 
 None.
@@ -70,5 +76,5 @@ The check includes optional titles and compares the theorem, proposition, and re
 - Pinned `SOURCE_DATE_EPOCH=1795861613` in the local build instructions and CI, using the `origin/main` commit timestamp.
 - Baseline: 6 pages, built from `origin/main` source with Tectonic in a temporary directory.
 - Build: Tectonic 0.17.0 with the pinned timestamp and `-X compile paper/main.tex --keep-logs --outdir _readable`. See [BUILD.md](BUILD.md) for the clean-archive check.
-- PDF: `_readable/main.pdf`, 9 pages, 166,071 bytes; SHA-256 `652358a402e145e403b86f94b13f78e0637505112c78dbaca143e0d6c10cb916`. `CITATION.cff` and the CI check already specify 9 pages; those values did not change.
+- PDF: tracked at `paper/main.pdf`, 9 pages, 166,912 bytes; SHA-256 `088b3339be801c6f0d18d40619332460bea06120d72d521ef5d8927227055216`. This is the clean source archive build. The CI page check remains at 9; `CITATION.cff` no longer assigns the repository PDF's pagination to the published DOI. `ADMITTED.sha256` still pins the distinct published PDF.
 - All pages were rendered at 2x for layout review. The final log contains no undefined references or citations, overfull boxes, or underfull boxes.
