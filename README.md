@@ -9,14 +9,14 @@ The paper studies whether rare regions with unusual oscillator fields can help e
 The figure plots the exact factor $e^{-\lambda|B|/48}$ from `paper/main.tex`, Theorem 1, for $\lambda\in\{64,128,256\}$, $a^2=1/252$, $g=U/4$, $t=0$, a $5\times5$ periodic lattice, $K_O=1$, and $B'=\varnothing$. It is a formula-derived bound, not measured or replay data.
 
 | Result | Conditions and scope | Status and location |
-|---|---|---|
+| :-- | :-- | :-- |
 | Centered insertion bound | Two-spin Holstein model on finite periodic square lattices of side at least two, no self-loops, weighted degree at most four, nearest-neighbor hopping $-t$, and no oscillator-Hilbert-space truncation; $U,\Omega>0$, $0<g\le U/4$, $0\le t\le g/64$, $\lambda=\beta U\ge64$, $a=\beta\Omega>0$, $a^2\le1/252$; any real $\mu$, finite volume, finite deterministic $B,B'\subset\Lambda$, $B\ne\varnothing$, $\lvert B\cup B'\rvert\le7\lvert B\rvert$, no nesting assumption; uniform over fixed ordered thermal times and bounded insertions $O_j$, with $K_O=\prod_j\lVert O_j\rVert_{\mathrm{op}}$ (one if none). | proved; Theorem 1 |
 | Positive-envelope obstruction | $t=0$, fixed $[?25l\lambda,[?25h\eta,C>0$, any $g>0$ and finite real $[?25l\mu[?25h$; the prefactor-free quadratic estimate fails for all sufficiently small $a>0$. | proved; Appendix B, Proposition 1 |
-| Polymer criterion | Connected site-set polymers with $\lvert z(\gamma)\rvert\le z^{\lvert\gamma\rvert}$ and graph-distance-one incompatibility; for $A(\gamma)=\lvert\gamma\rvert$, $21ze\le1$ suffices, but the activity bound is not proved. | conditional; Appendix C |
+| Polymer criterion | Connected site-set polymers with $\lvert z(\gamma)\rvert\le z^{\lvert\gamma\rvert}$ and incompatibility at graph distance at most one; for $A(\gamma)=\lvert\gamma\rvert$, $21ze\le1$ suffices, but the activity bound is not proved. | conditional; Appendix C |
 | Admissible temperature interval | Under the theorem's hypotheses, $6\sqrt7\,\Omega\le k_BT\le U/64$; the interval is nonempty exactly when $\Omega\le U/(384\sqrt7)$ and is not a pairing-temperature bound. | proved; Section 6 |
 | Linear-in-frequency pairing ceiling | The insertion estimate gives no $T_{\mathrm{pair}}$ bound. | open; Section 6 |
 
-**Revised manuscript build:** `_readable/main.pdf`, 6 pages from the `origin/main` source and 9 pages in this revision; 164,349 bytes. SHA-256: `011d174e78bf1fd1bd086f8bcf0e628ea43a5c5f96a321563793ece95f7917a5`.
+**Manuscript build:** `_readable/main.pdf`, 9 pages, 166,071 bytes. SHA-256: `652358a402e145e403b86f94b13f78e0637505112c78dbaca143e0d6c10cb916`.
 
 Research record: [Limits of defect-insertion bounds for slow-phonon pair order in the Holstein model](https://supermatics.io/research/holstein-defect-insertion-limits).
 
@@ -49,11 +49,14 @@ python -m pip install numpy==2.5.5 scipy==1.18.1 mpmath==1.4.1 python-flint==0.9
 sha256sum -c MANIFEST.sha256
 ```
 
-The manuscript can be built from `paper/` with Tectonic:
+Build the manuscript with Tectonic 0.17.0 and the pinned timestamp:
 
 ```sh
-tectonic --keep-logs main.tex
+mkdir -p _readable
+SOURCE_DATE_EPOCH=1795861613 tectonic -X compile paper/main.tex --keep-logs --outdir _readable
 ```
+
+See [BUILD.md](BUILD.md) for the clean-archive build and checksum check.
 
 The GitHub Actions workflow checks the source manifest and replay pins, runs the base and mutant modes, verifies the manuscript prose and URLs, and builds the PDF with Tectonic.
 

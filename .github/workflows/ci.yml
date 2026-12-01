@@ -61,6 +61,8 @@ jobs:
           sudo apt-get install -y --no-install-recommends poppler-utils
       - name: Build and check the manuscript
         working-directory: paper
+        env:
+          SOURCE_DATE_EPOCH: '1795861613'
         run: |
           set -euo pipefail -x
           tectonic --keep-logs main.tex

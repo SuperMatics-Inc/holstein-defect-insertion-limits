@@ -4,6 +4,17 @@
 - Moved Theorem 1's full proof and constant budget to Appendix A; moved the positive-envelope obstruction and atomic proof to Appendix B; moved the detailed buffer arithmetic, conditional polymer criterion, and shared-angle example to Appendix C. The main text retains concise summaries and the exact scope limits. The conclusion was tightened without adding claims.
 - Preserved the AI-use disclosure verbatim. The origin manuscript contains no funding, acknowledgment, competing-interests, or separate data/code-availability statements.
 
+## Review fixes
+
+- Table 1 now follows definitions of its notation. Its caption says “top row” to satisfy the existing CI prose check without changing that check or any row hypothesis. The Overview now includes an Organisation paragraph mapping Sections 2 to 7 and Appendices A to C.
+- The argument map follows the model definitions. Removed the mid-text float barrier that could force both figures onto a separate page. The quantitative plot sits below body text rather than interrupting it. Both figures stay before the appendix boundary.
+- The argument map wraps the insertion text inside its box and labels all three site colors, including the overlap. The quantitative plot reserves separate space for the title, subtitle, and axes; plotted values and parameters are unchanged.
+- Restored single hyphens in the Hubbard-Holstein and Kotecký-Preiss names. The README states the current build facts without revision commentary, uses a table delimiter that does not contain `---`, and spells out that polymer incompatibility means graph distance at most one.
+
+## Statement corrections
+
+None.
+
 ## Figures
 
 - `paper/figures/argument_map.pdf` and `paper/figures/argument_map.png`: conceptual map of the supports, normalized restricted insertion, and proved control. Source: definitions in `paper/main.tex`, Section 2, and Theorem 1; no numerical data.
@@ -12,43 +23,52 @@
 
 ## Verbatim check
 
-Command (from the repository root):
+Command (from the repository root, in Git Bash):
 
 ```sh
 D:/dev/.cache/venvs/paperpipe/Scripts/python.exe - <<'PY'
-import collections, re, subprocess
+from collections import Counter
 from pathlib import Path
-origin = subprocess.check_output(['git', 'show', 'origin/main:paper/main.tex'], text=True)
-current = Path('paper/main.tex').read_text()
-envs = ('theorem', 'lemma', 'proposition', 'corollary', 'conjecture', 'proof')
-pattern = re.compile(r'\\begin\{(' + '|'.join(envs) + r')\}(?:\[[^\]]*\])?(.*?)\\end\{\1\}', re.S)
-def extract(text):
-    return collections.Counter((env, re.sub(r'\s+', ' ', re.sub(r'\\(?:label|ref|eqref|autoref)\{[^{}]*\}', '', body)).strip()) for env, body in pattern.findall(text))
-old, new = extract(origin), extract(current)
-print(f'origin/main theorem-like statements={sum(n for (e,_),n in old.items() if e != "proof")}; proofs={sum(n for (e,_),n in old.items() if e == "proof")}')
-print(f'new source theorem-like statements={sum(n for (e,_),n in new.items() if e != "proof")}; proofs={sum(n for (e,_),n in new.items() if e == "proof")}')
-removed, added = old - new, new - old
-for (env, body), count in removed.items():
-    print(f'REMOVED {env} x{count}: {body[:180]}')
-for (env, body), count in added.items():
-    print(f'ADDED {env} x{count}: {body[:180]}')
-print('VERBATIM CHECK: PASS' if not removed and not added else 'VERBATIM CHECK: FAIL')
+import re, subprocess
+repo = Path.cwd()
+path = 'paper/main.tex'
+origin = subprocess.check_output(['git', '-C', str(repo), 'show', f'origin/main:{path}'])
+current = (repo / path).read_bytes()
+pattern = re.compile(rb'\\begin\{(theorem|lemma|proposition|corollary|conjecture|remark|proof)\}(\[[^\]]*\])?(.*?)\\end\{\1\}', re.S)
+refs = re.compile(rb'\\(?:label|ref|eqref|autoref)\{[^{}]*\}')
+def extract(src):
+    return Counter((kind, b' '.join((title or b'').split()), b' '.join(refs.sub(b'', body).split()))
+                   for kind, title, body in pattern.findall(src))
+old, new = map(extract, (origin, current))
+print('Environments (origin/main -> current):', sum(old.values()), '->', sum(new.values()))
+print('Kinds:', ', '.join(sorted(kind.decode() for kind, _, _ in new)))
+assert old and old == new, (old-new, new-old)
+print('Normalized theorem-like diff: EMPTY')
+for path, prefix in (('paper/main.tex', rb'\\paragraph\{Disclosure\.\}'), ('README.md', rb'AI agents generated')):
+    prefix = re.compile(rb'^' + prefix + rb'.*$', re.M)
+    base = subprocess.check_output(['git', '-C', str(repo), 'show', f'origin/main:{path}'])
+    old_line, new_line = prefix.findall(base), prefix.findall((repo/path).read_bytes())
+    assert old_line and old_line == new_line, path
+    print(f'{path} disclosure: byte-identical')
 PY
 ```
 
 Output:
 
 ```text
-origin/main theorem-like statements=2; proofs=0
-new source theorem-like statements=2; proofs=0
-VERBATIM CHECK: PASS
+Environments (origin/main -> current): 3 -> 3
+Kinds: proposition, remark, theorem
+Normalized theorem-like diff: EMPTY
+paper/main.tex disclosure: byte-identical
+README.md disclosure: byte-identical
 ```
 
-The check compared every theorem, lemma, proposition, corollary, conjecture, and proof environment present, normalizing whitespace and `\\label`/reference commands. Both theorem-like statements are unchanged; their locations may move.
+The check includes optional titles and compares the theorem, proposition, and remark after normalizing whitespace and removing label and reference commands. No other theorem-like or proof environments were present.
 
 ## Build
 
+- Pinned `SOURCE_DATE_EPOCH=1795861613` in the local build instructions and CI, using the `origin/main` commit timestamp.
 - Baseline: 6 pages, built from `origin/main` source with Tectonic in a temporary directory.
-- Revised build command: `D:/dev/tools/tectonic/tectonic.exe -X compile paper/main.tex --keep-logs --outdir _readable` (exit 0).
-- Revised PDF: `_readable/main.pdf`, 9 pages, 164,349 bytes; SHA-256 `011d174e78bf1fd1bd086f8bcf0e628ea43a5c5f96a321563793ece95f7917a5`.
-- The final log has no undefined references, overfull boxes, or underfull boxes. No standalone `BUILD` file exists; README and `CITATION.cff` record the revised page count, and README records the PDF size and hash.
+- Build: Tectonic 0.17.0 with the pinned timestamp and `-X compile paper/main.tex --keep-logs --outdir _readable`. See [BUILD.md](BUILD.md) for the clean-archive check.
+- PDF: `_readable/main.pdf`, 9 pages, 166,071 bytes; SHA-256 `652358a402e145e403b86f94b13f78e0637505112c78dbaca143e0d6c10cb916`. `CITATION.cff` and the CI check already specify 9 pages; those values did not change.
+- All pages were rendered at 2x for layout review. The final log contains no undefined references or citations, overfull boxes, or underfull boxes.

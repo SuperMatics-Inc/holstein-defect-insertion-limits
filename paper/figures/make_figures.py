@@ -31,7 +31,7 @@ plt.rcParams.update({
 
 
 def save_argument_map():
-    fig, ax = plt.subplots(figsize=(10, 4.2))
+    fig, ax = plt.subplots(figsize=(10, 3.8))
     ax.set_xlim(0, 10)
     ax.set_ylim(0, 4.4)
     ax.axis("off")
@@ -58,15 +58,14 @@ def save_argument_map():
         else:
             color = ORANGE
         ax.scatter([x], [y], s=280, marker="s", color=color, edgecolor="white", linewidth=1.2, zorder=3)
-    ax.text(1.68, 1.9, r"$B$: static defect event $E_B$", ha="center", color=BLUE)
-    ax.text(1.68, 1.48, r"$B'$: centered history weight $W^c_{B'}$", ha="center", color="#9A6500")
-    ax.text(1.68, 0.98, r"$B'$ need not contain $B$", ha="center", color=MUTED, fontsize=9)
+    ax.text(1.68, 1.90, r"$B$ only: static defect", ha="center", color=BLUE)
+    ax.text(1.68, 1.48, r"$B'$ only: centered weight", ha="center", color="#9A6500")
+    ax.text(1.68, 1.06, r"$B \cap B'$: both", ha="center", color=PURPLE)
 
     ax.text(4.925, 3.38, "Restricted insertion", ha="center", va="center", weight="bold", color=INK)
     ax.text(4.925, 2.52, r"$A_{B,B'}(O)$", ha="center", va="center", fontsize=18, color=GREEN)
-    ax.text(4.925, 1.82, "normalized by the unrestricted", ha="center", color=MUTED)
-    ax.text(4.925, 1.52, "partition function", ha="center", color=MUTED)
-    ax.text(4.925, 0.98, "bounded electronic insertions allowed", ha="center", color=MUTED, fontsize=9)
+    ax.text(4.925, 1.80, "Divided by the unrestricted\npartition function", ha="center", va="center", color=MUTED)
+    ax.text(4.925, 1.05, "Bounded electronic\ninsertions allowed", ha="center", va="center", color=MUTED, fontsize=9)
 
     ax.text(8.23, 3.38, "Proved control", ha="center", va="center", weight="bold", color=INK)
     ax.text(8.23, 2.52, r"$|A_{B,B'}(O)| \leq K_O e^{-\lambda |B|/48}$", ha="center", va="center", fontsize=14, color=BLUE)
@@ -100,11 +99,11 @@ def save_quantitative_bound():
     ax.set_xlabel(r"Number of defect sites, $|B|$")
     ax.set_ylabel("Theorem upper-bound factor")
     fig.suptitle(r"Centered-insertion bound: $e^{-\lambda |B|/48}$", x=0.08, y=0.98, ha="left", weight="bold")
-    fig.text(0.08, 0.92, r"Illustration with $K_O=1$ and $B'=\varnothing$; plotted values are bounds, not measurements.", color=MUTED, fontsize=9)
+    fig.text(0.08, 0.89, r"Illustration with $K_O=1$ and $B'=\varnothing$; plotted values are bounds, not measurements.", va="top", color=MUTED, fontsize=9)
     ax.grid(True, which="major", color="#D9E0E5", linewidth=0.7)
     ax.grid(True, which="minor", color="#E9EEF1", linewidth=0.45, alpha=0.75)
     ax.legend(frameon=False, ncol=3, loc="lower left")
-    fig.tight_layout(rect=(0, 0, 1, 0.86))
+    fig.tight_layout(rect=(0, 0, 1, 0.81))
     fig.savefig(OUT / "quantitative_bound.pdf")
     fig.savefig(OUT / "quantitative_bound.png", dpi=140)
     plt.close(fig)
