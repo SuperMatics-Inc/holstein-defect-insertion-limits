@@ -56,19 +56,19 @@ For the atomic test, $E_{\{x\}}$ is the static-defect event at site $x$, $W_{\{x
 \renewcommand{\arraystretch}{1.08}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.17\linewidth}@{}}
 \toprule
-Result & Conditions in short words & Status and location \\
+Result & Conditions and scope & Status and location \\
 \midrule
 Normalized restricted insertion:\newline $|A_{B,B'}(O)|$\newline $\le K_O e^{-\lambda|B|/48}$ &
 Two-spin Holstein model on any finite periodic square lattice of side length at least two, with no self-loops and weighted degree at most four; nearest-neighbor hopping $-t$; no oscillator-Hilbert-space truncation. $U,\Omega>0$, $0<g\le U/4$, $0\le t\le g/64$, $\lambda=\beta U\ge64$, $a=\beta\Omega>0$, and $a^2\le1/252$. Any real $\mu$, finite volume, deterministic finite $B,B'\subset\Lambda$ with $B\ne\varnothing$ and $|B\cup B'|\le7|B|$; no nesting assumption. Uniform over fixed ordered thermal times and bounded electronic insertions $O_j$, with $K_O=\prod_j\|O_j\|_{\mathrm{op}}$ (one when there are none). With no insertions and empty $B'$, this bounds the joint defect probability in the full annealed state. With no insertions and general $B'$, it bounds the defect-restricted centered-envelope expectation in that state. &
 proved; Theorem~\ref{thm:uniform} \\
 Admissible temperature interval &
-Under the theorem's parameter range, $6\sqrt7\,\Omega\le k_BT\le U/64$; this interval is nonempty exactly when $\Omega\le U/(384\sqrt7)$. It is not a $T_{\mathrm{pair}}$ bound. &
+For $U,\Omega>0$, the restrictions $\lambda\ge64$ and $a^2\le1/252$ give $6\sqrt7\,\Omega\le k_BT\le U/64$. The interval is nonempty exactly when $\Omega\le U/(384\sqrt7)$. It is not a $T_{\mathrm{pair}}$ bound. &
 proved; Section~\ref{sec:temperature} \\
 Positive-envelope obstruction &
-For fixed $\lambda,\eta,C>0$, any $g>0$, finite real $\mu$, and $t=0$, the prefactor-free estimate $\mathbb E_{\full}[W_{\{x\}}(\eta)\mid E_{\{x\}}]\le e^{C\lambda a^2}$ fails for all sufficiently small $a>0$. &
+For the untruncated Holstein atom ($t=0$), fixed $\lambda,\eta,C>0$, any $g>0$, and finite real $\mu$, the prefactor-free estimate $\mathbb E_{\full}[W_{\{x\}}(\eta)\mid E_{\{x\}}]\le e^{C\lambda a^2}$ fails for all sufficiently small $a>0$. &
 proved; Appendix~\ref{app:envelope-proof}, Proposition~\ref{prop:envelope} \\
 Polymer criterion &
-Conditional on connected site-set polymers with $|z(\gamma)|\le z^{|\gamma|}$ and incompatibility at graph distance at most one; for size function $A(\gamma)=|\gamma|$, $21ze\le1$ suffices for the displayed Koteck\'y-Preiss sum. The activity hypothesis is not proved here. &
+On a finite periodic nearest-neighbor square lattice with at most four neighbors per site, assume connected site-set polymers with $|z(\gamma)|\le z^{|\gamma|}$ and incompatibility at graph distance at most one. With $A(\gamma)=|\gamma|$, $21ze\le1$ bounds the Koteck\'y-Preiss sum by $A(\gamma)$. The activity hypothesis is not proved here. &
 conditional; Appendix~\ref{app:polymer} \\
 Linear-in-frequency ceiling &
 The insertion estimate gives no $T_{\mathrm{pair}}$ bound; proving a linear-in-$\Omega$ ceiling remains conjectural. &

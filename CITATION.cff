@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the preprint and its replay supplement."
+message: "Please cite the preprint and its replay supplement by DOI. See BUILD.md for the separately tracked manuscript PDF."
 title: "Finite replay supplement for Limits of defect-insertion bounds for slow-phonon pair order in the Holstein model"
 type: software
 version: 1.0.0

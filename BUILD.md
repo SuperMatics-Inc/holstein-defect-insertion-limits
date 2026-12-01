@@ -1,6 +1,6 @@
 # Manuscript build
 
-Use Tectonic 0.17.0 with `SOURCE_DATE_EPOCH=1795861613`. The tracked manuscript, [`paper/main.pdf`](paper/main.pdf), is 9 pages and 168,416 bytes. Its SHA-256 is `e95b42e105c809cd7c6da67a1d33cdef630a6925179a7b2b6ce6d8d60073445b`.
+Use Tectonic 0.17.0 with `SOURCE_DATE_EPOCH=1795861613`. The tracked manuscript, [`paper/main.pdf`](paper/main.pdf), is 9 pages and 168,498 bytes. Its SHA-256 is `3811a44b20618565bc2bd13407906a6541f66092d1a55138a5ca5d9bb58bf9ae`.
 
 From the repository root, verify the tracked PDF and compare it with builds from the working copy and a clean archive of `HEAD`:
 
