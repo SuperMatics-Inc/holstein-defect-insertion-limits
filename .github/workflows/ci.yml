@@ -67,7 +67,7 @@ jobs:
           if grep -nE 'Overfull|Underfull|Undefined|Warning|Citation.*undefined|There were' main.log; then exit 1; fi
           test -s main.pdf
           pdfinfo main.pdf > pdfinfo.txt
-          grep -Eq '^Pages:[[:space:]]+6$' pdfinfo.txt
+          grep -Eq '^Pages:[[:space:]]+9$' pdfinfo.txt
           pdfinfo -url main.pdf > urls.txt
           grep -qF 'https://github.com/SuperMatics-Inc/holstein-defect-insertion-limits' urls.txt
           grep -qF 'https://doi.org/10.5281/zenodo.24385569' urls.txt

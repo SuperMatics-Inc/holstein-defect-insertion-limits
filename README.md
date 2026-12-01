@@ -1,4 +1,23 @@
 # Limits of defect-insertion bounds for slow-phonon pair order in the Holstein model
+
+## Plain-language overview
+
+The paper studies whether rare regions with unusual oscillator fields can help establish pair order when phonons are slow. It proves that, under explicit low-temperature, hopping, and support conditions, a centered local phonon-history weight makes a normalized defect insertion exponentially small. That bound counts defect sites; it does not control correlations between separated regions or a connected polymer activity. A zero-hopping calculation rules out one prefactor-free quadratic shortcut for an uncentered weight, but leaves other costs open. The conjectured linear-in-phonon-frequency pairing ceiling remains open, and this paper establishes no pairing-temperature bound.
+
+![The exact centered-insertion upper-bound factor versus the number of defect sites; these are bounds, not measurements.](paper/figures/quantitative_bound.png)
+
+The figure plots the exact factor $e^{-\lambda|B|/48}$ from `paper/main.tex`, Theorem 1, for $\lambda\in\{64,128,256\}$, $a^2=1/252$, $g=U/4$, $t=0$, a $5\times5$ periodic lattice, $K_O=1$, and $B'=\varnothing$. It is a formula-derived bound, not measured or replay data.
+
+| Result | Conditions and scope | Status and location |
+|---|---|---|
+| Centered insertion bound | Two-spin Holstein model on finite periodic square lattices of side at least two, no self-loops, weighted degree at most four, nearest-neighbor hopping $-t$, and no oscillator-Hilbert-space truncation; $U,\Omega>0$, $0<g\le U/4$, $0\le t\le g/64$, $\lambda=\beta U\ge64$, $a=\beta\Omega>0$, $a^2\le1/252$; any real $\mu$, finite volume, finite deterministic $B,B'\subset\Lambda$, $B\ne\varnothing$, $\lvert B\cup B'\rvert\le7\lvert B\rvert$, no nesting assumption; uniform over fixed ordered thermal times and bounded insertions $O_j$, with $K_O=\prod_j\lVert O_j\rVert_{\mathrm{op}}$ (one if none). | proved; Theorem 1 |
+| Positive-envelope obstruction | $t=0$, fixed $[?25l\lambda,[?25h\eta,C>0$, any $g>0$ and finite real $[?25l\mu[?25h$; the prefactor-free quadratic estimate fails for all sufficiently small $a>0$. | proved; Appendix B, Proposition 1 |
+| Polymer criterion | Connected site-set polymers with $\lvert z(\gamma)\rvert\le z^{\lvert\gamma\rvert}$ and graph-distance-one incompatibility; for $A(\gamma)=\lvert\gamma\rvert$, $21ze\le1$ suffices, but the activity bound is not proved. | conditional; Appendix C |
+| Admissible temperature interval | Under the theorem's hypotheses, $6\sqrt7\,\Omega\le k_BT\le U/64$; the interval is nonempty exactly when $\Omega\le U/(384\sqrt7)$ and is not a pairing-temperature bound. | proved; Section 6 |
+| Linear-in-frequency pairing ceiling | The insertion estimate gives no $T_{\mathrm{pair}}$ bound. | open; Section 6 |
+
+**Revised manuscript build:** `_readable/main.pdf`, 6 pages from the `origin/main` source and 9 pages in this revision; 164,349 bytes. SHA-256: `011d174e78bf1fd1bd086f8bcf0e628ea43a5c5f96a321563793ece95f7917a5`.
+
 Research record: [Limits of defect-insertion bounds for slow-phonon pair order in the Holstein model](https://supermatics.io/research/holstein-defect-insertion-limits).
 
 Davis Rens  

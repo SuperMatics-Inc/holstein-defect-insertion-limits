@@ -1,6 +1,8 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,graphicx,tabularx}
+\usepackage{placeins}
 \usepackage[hidelinks,pdfusetitle]{hyperref}
 \usepackage{microtype}
 \newtheorem{theorem}{Theorem}
@@ -16,7 +18,11 @@
 \newcommand{\free}{\mathrm{free}}
 \newcommand{\full}{\mathrm{full}}
 \title{Limits of defect-insertion bounds for slow-phonon pair order in the Holstein model}
-\author{Davis Rens\\SuperMatics Inc.\\\href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-5839-5197}}
+\author{Davis Rens\\
+\href{mailto:davisrens@gmail.com}{davisrens@gmail.com}\\
+\href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-5839-5197}\\
+% AFFILIATION: confirm with Davis at submission
+SuperMatics Inc.}
 \date{\smash{\parbox{.98\linewidth}{\centering\scriptsize
 Article DOI: \href{https://doi.org/10.5281/zenodo.24385569}{\LIMITSPAPERDOI}\quad Supplement DOI: \href{https://doi.org/10.5281/zenodo.24385573}{\LIMITSSUPPDOI}\\
 Source repository: \expandafter\url\expandafter{\LIMITSREPO}
@@ -28,11 +34,47 @@ Source repository: \expandafter\url\expandafter{\LIMITSREPO}
 We examine what annealed defect-insertion estimates can establish about pair order in the slow-phonon Holstein model. For the spinful square-lattice model, a centered Gaussian supremum weight yields a uniform bound of size $\exp(-\lambda |B|/48)$ for restricted thermal traces with bounded electronic insertions, provided $g\le U/4$, $t\le g/64$, $\lambda=\beta U\ge64$, $a=\beta\Omega>0$, $a^2\le1/252$, and the defect and weight supports obey $|B\cup B'|\le7|B|$. The proof combines a static Gaussian barrier, a centered free-history moment, and a partial trace with an explicit hopping cut. We also show why a positive uncentered supremum envelope cannot have a prefactor-free purely quadratic cost, why the insertion estimate does not provide a polymer activity or clustering, and why the admissible temperature interval gives no pair-temperature bound. These results establish a useful local insertion theorem but do not yield a linear-in-$\Omega$ ceiling. That ceiling remains conjectural.
 \end{abstract}
 
-\section{Purpose and context}
+\section{Overview}
 
-The spinful Holstein model couples itinerant electrons to local harmonic oscillators. Its pairing question is subtle in the adiabatic regime, where the phonon frequency is small compared with electronic and thermal scales. Earlier work established a two-thirds-power adiabatic bound in \textit{A two-thirds-power adiabatic bound for electronic pair order}~\cite{linear4}, developed imaginary-time estimates and method barriers in \textit{Imaginary-time estimates and method barriers beyond the two-thirds adiabatic bound}~\cite{linear5}, and proved frequency-uniform strong-coupling results in \textit{Strong-coupling suppression of electronic pair order in the Holstein model, uniformly in phonon frequency and without a hopping cutoff}~\cite{stage6}. The related \textit{Pair correlations in the Hubbard-Holstein model at strong coupling, uniform in the phonon frequency} gives further context for strong-coupling correlation estimates~\cite{hubhol}. Method-specific barriers involving determinant zeros are collected in \textit{Determinant zeros and method-specific barriers to linear-in-frequency pairing bounds in the Holstein model}~\cite{barriers}. The underlying local oscillator coupling is the standard Holstein one~\cite{holstein}.
+The slow-phonon pairing question asks whether pair order can persist when the phonon frequency is small compared with electronic and thermal scales. This paper tests one proof route: a rare static defect event weighted by a centered supremum of nearby oscillator histories. The proved theorem controls a normalized restricted insertion; a local estimate matters for pair order only if it also controls connected correlations. Table~\ref{tab:results} summarizes what is proved, conditional, and open. Figure~\ref{fig:argument} sketches the insertion bound, and Figure~\ref{fig:bound} plots its exact exponential factor.
+
+In the table, $U>0$ is the coupling, $\Omega>0$ the phonon frequency, $\tau=k_BT$, $\beta=1/\tau$, $\lambda=\beta U$, $a=\beta\Omega$, $g$ the static-defect window, $t$ the hopping strength, and $K_O$ the product of insertion-operator norms (one when there are no insertions).
+
+The atomic calculation rules out a prefactor-free quadratic cost for a positive uncentered supremum envelope. The polymer test is conditional on an activity estimate that the paper does not prove. The linear-in-$\Omega$ pairing ceiling remains open.
+
+
+The spinful Holstein model couples itinerant electrons to local oscillators; in the adiabatic regime, the small phonon frequency makes pair order difficult to assess. Earlier work established a two-thirds-power adiabatic bound~\cite{linear4}, developed imaginary-time estimates and method barriers~\cite{linear5}, and proved frequency-uniform strong-coupling results~\cite{stage6}. Further context includes strong-coupling Hubbard--Holstein correlations~\cite{hubhol} and determinant-zero barriers to linear-in-frequency pairing bounds~\cite{barriers}. The local oscillator coupling is the standard Holstein one~\cite{holstein}.
 
 Here we isolate a narrower question. Can a rare static defect event, with a Gaussian envelope of dynamic oscillator histories inserted nearby, be controlled strongly enough to supply a connected polymer expansion? The answer established here is limited. We prove a uniform annealed estimate for a centered local envelope and bounded electronic insertions. We then identify the missing implications between that estimate and spatial clustering. In particular, the paper makes no claim that the Holstein state fails to cluster, and the calculations below do not refute a physical linear pairing ceiling.
+
+\begin{table}[!ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.17\linewidth}@{}}
+\toprule
+Result & Conditions in short words & Status and location \\
+\midrule
+Centered insertion theorem &
+Two-spin Holstein model on any finite periodic square lattice of side length at least two, with no self-loops and weighted degree at most four; nearest-neighbor hopping $-t$; no oscillator-Hilbert-space truncation. $U,\Omega>0$, $0<g\le U/4$, $0\le t\le g/64$, $\lambda=\beta U\ge64$, $a=\beta\Omega>0$, and $a^2\le1/252$. Any real $\mu$, finite volume, deterministic finite $B,B'\subset\Lambda$ with $B\ne\varnothing$ and $|B\cup B'|\le7|B|$; no nesting assumption. Uniform over fixed ordered thermal times and bounded electronic insertions $O_j$, with $K_O=\prod_j\|O_j\|_{\mathrm{op}}$ (one when there are none). &
+proved; Theorem~\ref{thm:uniform} \\
+Admissible temperature interval &
+Under the theorem's parameter range, $6\sqrt7\,\Omega\le k_BT\le U/64$; this interval is nonempty exactly when $\Omega\le U/(384\sqrt7)$. It is not a $T_{\mathrm{pair}}$ bound. &
+proved; Section~\ref{sec:temperature} \\
+Positive-envelope obstruction &
+For fixed $\lambda,\eta,C>0$, any $g>0$, finite real $\mu$, and $t=0$, the prefactor-free estimate $\mathbb E_{\full}[W_{\{x\}}(\eta)\mid E_{\{x\}}]\le e^{C\lambda a^2}$ fails for all sufficiently small $a>0$. &
+proved; Appendix~\ref{app:envelope-proof}, Proposition~\ref{prop:envelope} \\
+Polymer criterion &
+Conditional on connected site-set polymers with $|z(\gamma)|\le z^{|\gamma|}$ and incompatibility at graph distance at most one; for size function $A(\gamma)=|\gamma|$, $21ze\le1$ suffices for the displayed Koteck\'y--Preiss sum. The activity hypothesis is not proved here. &
+conditional; Appendix~\ref{app:polymer} \\
+Linear-in-frequency ceiling &
+The insertion estimate gives no $T_{\mathrm{pair}}$ bound; proving a linear-in-$\Omega$ ceiling remains conjectural. &
+open; Section~\ref{sec:temperature} \\
+\bottomrule
+\end{tabularx}
+\caption{Results at a glance. The first row includes the model, parameter, support, and insertion hypotheses of Theorem~1.}
+\label{tab:results}
+\end{table}
 
 \section{Model, path variables, and the insertion observable}
 
@@ -61,7 +103,7 @@ The centering $m_v$ depends on $(\beta,\Omega,U)$, not on $g$, $\mu$, hopping, o
 
 \section{A centered annealed insertion theorem}
 
-\begin{theorem}[Uniform centered insertion bound]
+\begin{theorem}[Uniform centered insertion bound]\label{thm:uniform}
 Assume $0<g\le U/4$, $0\le t\le g/64$, $\lambda\ge64$, $a>0$, and $a^2\le1/252$. If $B$ is nonempty and $|B\cup B'|\le7|B|$, then, uniformly in real $\mu$, finite volume, insertion times, and the deterministic sets,
 \[
  |A_{B,B'}(O)|\le K_O\exp(-\lambda|B|/48).
@@ -74,7 +116,53 @@ The cutoff on $a$ converts to the physical temperature window
  6\sqrt 7\,\Omega\le k_BT\le U/64.
 \]
 The centering cannot be silently removed. Since $W_{B'}=\exp(\beta\sum_{x\in B'}\|v_x\|_\infty)=\exp(\beta m_v|B'|)W^c_{B'}$, converting the theorem to the uncentered weight adds $\beta m_v|B'|$ to the exponent. In this range, $\beta m_v$ depends on $(\lambda,a)$ and has order $\sqrt{\lambda}a$ as $a$ tends to zero. Thus the centered theorem does not assert the same suppression for an uncentered envelope.
+\paragraph{Proof sketch.} The proof uses a static Gaussian barrier for the defect event, a centered free-history moment for the oscillator weight, and a partial trace after cutting the hopping edges. The union-support restriction controls the cut cost. Appendix~\ref{app:theorem-proof} gives the full estimates and constant budget.
 
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/argument_map.pdf}
+\caption{Conceptual map of the centered insertion bound. $B$ is the defect support and $B'$ the centered-weight support; they need not be nested. Theorem~\ref{thm:uniform} bounds the normalized restricted insertion under its ratio-seven and parameter hypotheses, but the observable is not a connected coefficient. Source: the definitions in \texttt{paper/main.tex}, Section 2, and Theorem 1; conceptual diagram, no numerical data.}
+\label{fig:argument}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/quantitative_bound.pdf}
+\caption{Theorem~\ref{thm:uniform} gives $|A_{B,B'}(O)|\le K_O e^{-\lambda|B|/48}$; this plot shows only the exact bound factor $e^{-\lambda|B|/48}$ versus $|B|$, not a measurement. Parameters: $\lambda\in\{64,128,256\}$, $a^2=1/252$, $g=U/4$, $t=0$, a $5\times5$ periodic lattice, $B'=\varnothing$, and no insertions ($K_O=1$). Source: the exact formula in \texttt{paper/main.tex}, Theorem 1; no replay data or fitted values.}
+\label{fig:bound}
+\end{figure}
+
+
+
+\section{Why the positive envelope does not close the estimate}
+
+The centered weight is useful because its Gaussian moment has no constant factor per site. A tempting alternative is the positive uncentered envelope $W_{\{x\}}(\eta)=\exp(\eta\beta\|v_x\|_\infty)$, which is at least one and may appear easier to insert. The exact atom shows that a prefactor-free purely quadratic cost for this norm is impossible.
+
+Proposition~\ref{prop:envelope} states this obstruction precisely. Its proof uses the zero-hopping atom and its lowest nonzero Fourier mode (Appendix~\ref{app:envelope-proof}).
+
+
+
+\FloatBarrier
+\section{From insertion bounds to polymer convergence}\label{sec:polymer}
+
+At the stated singleton-buffer parameters, the radius-12 buffer contains 625 sites, beyond the theorem's seven-site union-support limit. Appendix~\ref{app:polymer} gives the arithmetic and a conditional polymer criterion, not a connected activity bound. The shared-angle example is not a Holstein counterexample; the localized-cut calculation identifies a gap in this proof route, not an impossibility result for localization or a failure of the physical local-cost estimate.
+
+\section{Temperature interval and the pairing question}\label{sec:temperature}
+
+The theorem's two dimensionless restrictions imply
+\[
+ 6\sqrt7\,\Omega\le k_BT\le U/64.
+\]
+This interval is nonempty exactly when $\Omega\le U/(384\sqrt7)$. Within it, the theorem gives an exponentially small restricted defect insertion with a centered local envelope. It is not exponential decay of fixed-support even-charge correlations in the full annealed Gibbs state. In the cited pairing framework, a bound on $T_{\mathrm{pair}}$ requires volume-uniform exponential decay in that full state above a temperature threshold. The present insertion estimate supplies no such correlation bound and gives no new $T_{\mathrm{pair}}$ consequence. Whether the route can be supplemented to yield a linear-in-$\Omega$ pair-temperature ceiling remains a conjectural question. A proof of a linear-in-frequency ceiling needs additional control of connected coefficients, the interacting complement, and the full annealed correlations.
+
+\section{Conclusion}
+
+The centered local insertion estimate is a uniform theorem with explicit constants and bounded-operator insertions; its union-support ratio is part of the hypotheses. The atomic calculation rules out one positive-envelope shortcut, and the buffer arithmetic and shared-angle example show that suppressing restricted numerators alone does not give a connected expansion. These results establish neither a Holstein clustering theorem nor a physical obstruction to pairing; the linear-in-frequency ceiling remains open.
+
+\clearpage
+\appendix
+
+\section{Proof of Theorem 1}\label{app:theorem-proof}
 \subsection{Proof and constant budget}
 
 The free dynamic variance at one time is
@@ -135,18 +223,14 @@ If $K_O=0$ the bound is immediate. For $K_O>0$, divide the bound above by $K_O$;
 \]
 where $\log3<2\le\lambda/32$ for $\lambda\ge64$. This proves the assertion and all constants.
 
-\section{Why the positive envelope does not close the estimate}
-
-The centered weight is useful because its Gaussian moment has no constant factor per site. A tempting alternative is the positive uncentered envelope $W_{\{x\}}(\eta)=\exp(\eta\beta\|v_x\|_\infty)$, which is at least one and may appear easier to insert. The exact atom shows that a prefactor-free purely quadratic cost for this norm is impossible.
-
-\begin{proposition}[Atomic positive-envelope obstruction]
+\section{Atomic positive-envelope obstruction}\label{app:envelope-proof}
+\begin{proposition}[Atomic positive-envelope obstruction]\label{prop:envelope}
 Fix $\lambda>0$, $\eta>0$, and $C>0$. For any $g>0$ and finite $\mu$, the $t=0$ Holstein atom violates
 \[
  \E_{\full}[W_{\{x\}}(\eta)\mid E_{\{x\}}]\le e^{C\lambda a^2}
 \]
 for all sufficiently small positive $a$.
 \end{proposition}
-
 At zero hopping the occupation is conserved and $v_x$ has zero time average. The electronic trace is independent of the dynamic history, so the history remains free and independent of the static defect event, which has strictly positive probability. With $S=\|v_x\|_\infty$, $S\ge|v_x(0)|$ and $e^z\ge1+z$ give
 \[
  \E_{\full}[e^{\eta\beta S}\mid E_{\{x\}}]
@@ -159,7 +243,7 @@ The lowest nonzero Fourier mode gives $\beta^2\sigma_v^2\ge2\lambda a^2/(4\pi^2+
 \]
 Then $z=C\lambda a^2\le1/2$, and $e^z\le1+2z\le1+\eta\sqrt\lambda a/18$. This contradicts the proposed bound. The result excludes only a prefactor-free quadratic estimate for this positive supremum norm. A fixed prefactor, a cost linear in $\sqrt\lambda a$, and signed or centered connected activities are not excluded.
 
-\section{From insertion bounds to polymer convergence}
+\section{From insertion bounds to polymer convergence}\label{app:polymer}
 
 A defect insertion is not, by itself, a connected polymer activity. The support restriction in the theorem already matters for the buffer size generated by a natural localization radius. In the construction under consideration,
 \[
@@ -190,19 +274,6 @@ Nevertheless $\mathbb E[Q_xQ_y^*]=1$ for distinct sites at arbitrary separation.
 \begin{remark}[A localized cut remains a missing step]
 For the radius-12 singleton buffer above, at $t=g/64$, $g=U/4$, and $|B|=1$, the existing union-set cut costs $8\beta t|S|=625\lambda/32$, which exceeds the target $\lambda/48$ by the ratio $1875/2$, independently of $a$. Separately, for $X\sim N(0,1)$, $W=\exp(|X|-\mathbb E|X|)$ and $F_s=\exp(s|X|)$, no finite function of $\mathbb E W$ alone bounds $\mathbb E[WF_s]/\mathbb E[F_s]$ over all positive tilts. In this proof route, obtaining a defect-only cut would therefore require a new step that isolates the weighted complement of $B$ (with $D=B'\setminus B$) without freezing or cutting $D$, together with a domination estimate for the tilted complement expectation. This diagnoses a missing step in the existing derivation, not a theorem that localization is impossible or that the physical local-cost estimate fails.
 \end{remark}
-
-\section{Temperature interval and the pairing question}
-
-The theorem's two dimensionless restrictions imply
-\[
- 6\sqrt7\,\Omega\le k_BT\le U/64.
-\]
-This interval is nonempty exactly when $\Omega\le U/(384\sqrt7)$. Within it, the theorem gives an exponentially small restricted defect insertion with a centered local envelope. It is not exponential decay of fixed-support even-charge correlations in the full annealed Gibbs state. In the cited pairing framework, a bound on $T_{\mathrm{pair}}$ requires volume-uniform exponential decay in that full state above a temperature threshold. The present insertion estimate supplies no such correlation bound and gives no new $T_{\mathrm{pair}}$ consequence. Whether the route can be supplemented to yield a linear-in-$\Omega$ pair-temperature ceiling remains a conjectural question.
-
-\section{Conclusion}
-
-The centered local insertion estimate is a uniform theorem with explicit constants and bounded-operator insertions. Its hypotheses, including the ratio bound on the union of supports, are essential to the statement proved here. The atomic calculation rules out one positive-envelope shortcut, while the buffer arithmetic and shared-angle example explain why suppression of restricted numerators alone is not a connected expansion. Neither a Holstein clustering theorem nor a physical obstruction to pairing follows. A proof of a linear-in-frequency ceiling needs additional control of connected coefficients, the interacting complement, and the full annealed correlations.
-
 \paragraph{Disclosure.} AI agents generated the proofs, code, and manuscript drafts under D. Rens' direction. Separate AI agents performed independent reviews. This preprint has not been peer reviewed.
 
 \bibliographystyle{plain}
