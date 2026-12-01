@@ -21,7 +21,7 @@ For the table, $\Lambda$ is the lattice and $\mu$ the chemical potential. The th
 | Admissible temperature interval | Under the theorem's hypotheses, $6\sqrt7\,\Omega\le k_BT\le U/64$; the interval is nonempty exactly when $\Omega\le U/(384\sqrt7)$ and is not a pairing-temperature bound. | proved; Section 6 |
 | Linear-in-frequency pairing ceiling | The insertion estimate gives no $T_{\mathrm{pair}}$ bound. | open; Section 6 |
 
-**Manuscript:** [paper/main.pdf](paper/main.pdf), 9 pages, 168,388 bytes. SHA-256: `960451f4e7008a12db8c1d76352a15e3068e1c4790f692f73b4db592932cd1be`.
+**Manuscript:** [paper/main.pdf](paper/main.pdf), 9 pages, 168,416 bytes. SHA-256: `e95b42e105c809cd7c6da67a1d33cdef630a6925179a7b2b6ce6d8d60073445b`.
 
 Research record: [Limits of defect-insertion bounds for slow-phonon pair order in the Holstein model](https://supermatics.io/research/holstein-defect-insertion-limits).
 

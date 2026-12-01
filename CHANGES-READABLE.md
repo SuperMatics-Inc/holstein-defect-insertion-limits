@@ -23,6 +23,10 @@
 - Specified that the atomic obstruction concerns the conditional expectation of the positive uncentered supremum weight given the static defect event. The model now defines imaginary time and the site and spin operators before the electronic generator, and gives the time domain of the history supremum.
 - Kept the statements, exact formula, figure inputs, and published-DOI citation unchanged. No erratum is needed.
 
+### Round 4
+
+- Restored the side-at-least-25 condition for the 625 distinct sites in the radius-12 max-norm singleton buffer. On a periodic lattice of side two, the same buffer covers only four distinct sites, within the theorem's seven-site cap. Appendix C and the formal statements are unchanged. The optional table-heading polish was outside the single required fix.
+
 ## Statement corrections
 
 None.
@@ -87,5 +91,5 @@ The check includes optional titles and compares the theorem, proposition, and re
 - Pinned `SOURCE_DATE_EPOCH=1795861613` in the local build instructions and CI, using the `origin/main` commit timestamp.
 - Baseline: 6 pages, built from `origin/main` source with Tectonic in a temporary directory.
 - Build: Tectonic 0.17.0 with the pinned timestamp and `-X compile paper/main.tex --keep-logs --outdir _readable`. See [BUILD.md](BUILD.md) for the clean-archive check.
-- PDF: tracked at `paper/main.pdf`, 9 pages, 168,388 bytes; SHA-256 `960451f4e7008a12db8c1d76352a15e3068e1c4790f692f73b4db592932cd1be`. This is the clean source archive build. The CI page check remains at 9. `CITATION.cff` continues to cite the published DOI without attributing the repository PDF's pagination to it. `ADMITTED.sha256` still pins the distinct published PDF.
-- All pages were rendered at 2x for layout review. The final log contains no undefined references or citations, overfull boxes, or underfull boxes.
+- PDF: tracked at `paper/main.pdf`, 9 pages, 168,416 bytes; SHA-256 `e95b42e105c809cd7c6da67a1d33cdef630a6925179a7b2b6ce6d8d60073445b`. The CI page check remains at 9. `CITATION.cff` continues to cite the published DOI without attributing the repository PDF's pagination to it. `ADMITTED.sha256` still pins the distinct published PDF.
+- All pages were rendered at 2x for layout review. Page 4 contains the round-four wording change; the other eight page renders are byte-identical to round three. The final log contains no undefined references or citations, overfull boxes, or underfull boxes.
